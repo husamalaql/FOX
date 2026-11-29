@@ -4,10 +4,6 @@
 .sq .soc,.st .soc{left:0;right:0;bottom:0;height:5.6em;background:#000}
 .wd .soc,.hd .soc{top:2.4em;left:3em;gap:1.2em;background:#000b;padding:.5em 1.1em;border-radius:3em}.wd .soc span,.hd .soc span{font-size:1.45em}
 .sq .foot,.st .foot{bottom:5.6em}.sq .body{bottom:20.6em}.st .body{bottom:25.6em}.sq .s1,.st .s1{bottom:4%}
-/* شارة الخصم لكل منشور بلا رقم كبير */
-.rib{position:absolute;z-index:5;width:15em;height:15em;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ff5a4f,#c4161c);border:.6em solid #fff;box-shadow:0 .6em 1.6em #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);color:#fff}
-.rib small{font-weight:900;font-size:2.2em}.rib b{font:italic 900 5.6em/1 "Arial Black",Impact,sans-serif}
-.sq .rib{left:4em;top:19em}.st .rib{left:4em;top:24em;width:19em;height:19em}.wd .rib{left:3em;bottom:11em;width:11em;height:11em}.wd .rib small{font-size:1.7em}.wd .rib b{font-size:4em}
 .card .view .post{filter:contrast(1.04) saturate(1.08)}
 /* ===== v2 على sq/st مع الشريط ===== */
 .sq .hexw{top:13em;left:21em;width:58em;height:47em}.sq .tx{top:61em}.sq h2{font-size:6.2em}.sq p{font-size:2.3em;margin:.2em 0}.sq .off b{font-size:7.4em}.sq .off small{font-size:2.6em}.sq .btn{font-size:3em}.sq .web{font-size:2em;margin-top:.4em}.sq .k{font-size:2.8em}
