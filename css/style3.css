@@ -158,3 +158,14 @@
  .card .publish-wrap{max-width:none}
  .card .publish-options{gap:12px}
 }
+
+/* في الفيديو العمودي: إبقاء الخصم وزر التسوق بمحاذاة واحدة */
+.v2.vid.st .row{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:2em}
+.v2.vid.st .off,.v2.vid.st .btn{flex:0 0 auto;align-self:center;position:relative}
+.v2.vid.st .off b{font-size:9em}
+.v2.vid.st .btn{font-size:3.3em}
+@media(max-width:600px){
+ .preview-art{display:flex;justify-content:center;align-items:flex-start}
+ .preview-art .post{transform-origin:top center!important}
+ .preview-tools{box-shadow:0 -8px 28px #0008}
+}
