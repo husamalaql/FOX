@@ -1,7 +1,8 @@
 const NAMES={facebook:"فيسبوك",tiktok:"تيك توك",whatsapp:"واتساب",ads:"إعلان ممول"},FM={hd:"1280×720",sq:"1080×1080",st:"1080×1920",wd:"1200×500"};
 let flt={t:"all",k:"all"};
 const toast=m=>{const t=document.getElementById("toast");if(!t)return alert(m);t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",5000);};
-const cleanCap=p=>p.cap.replace(/^(إعلان|غلاف|ستوري|🎬)[^\n]*\n\n?/,"").trim();
+const HASHES="#ملابس #رجالي #شتوية #ولادي #شبابي";
+const cleanCap=p=>{const base=p.cap.replace(/^(إعلان|غلاف|ستوري|🎬)[^\\n]*\\n\\n?/,"").replace(/تعال اليوم[!.،]?/g,"").trim();return base.replace(/(?:#ملابس\\s+#رجالي\\s+#شتوية\\s+#ولادي\\s+#شبابي)+/g,"").trim()+"\\n\\n"+HASHES;};
 function build(){
  const g=document.getElementById("grid");if(!g)return;g.innerHTML="";
  POSTS.forEach((p,i)=>{
@@ -12,11 +13,11 @@ function build(){
   <div class="meta"><div class="badges"><span>#${i+1}</span><span>${v?"🎬 فيديو":"🖼️ صورة"}</span><span>${FM[p.fmt]}</span>${p.tags.map(t=>`<span class="pl">${NAMES[t]}</span>`).join("")}</div>
   <pre class="cap">${cleanCap(p)}</pre>
   <div class="btns"><a class="action-link" href="preview.html?id=${i}">◉ عرض المنشور</a><button data-a="copy" data-i="${i}">📋 نسخ النص</button>${v?`<button data-a="video" data-i="${i}">🎬 تجهيز الفيديو</button>`:`<button data-a="png" data-i="${i}">⬇ تحميل PNG</button>`}</div>
-  <div class="sh">
-   <button class="fb" data-a="share" data-s="fb" data-i="${i}"><span class="mini-ico">${IC.fb}</span> نشر</button>
-   <button class="tt" data-a="share" data-s="tt" data-i="${i}"><span class="mini-ico">${IC.tt}</span> نشر</button>
-   <button class="wa" data-a="share" data-s="wa" data-i="${i}"><span class="mini-ico">${IC.wa}</span> نشر</button>
-  </div></div>`;
+  <div class="publish-wrap"><button class="publish-main" data-a="toggle-publish" aria-expanded="false">نشر <span>⌄</span></button><div class="publish-options" hidden>
+   <button class="fb" data-a="share" data-s="fb" data-i="${i}" aria-label="النشر عبر فيسبوك">${IC.fb}</button>
+   <button class="tt" data-a="share" data-s="tt" data-i="${i}" aria-label="النشر عبر تيك توك">${IC.tt}</button>
+   <button class="wa" data-a="share" data-s="wa" data-i="${i}" aria-label="النشر عبر واتساب">${IC.wa}</button>
+  </div></div></div>`;
   g.appendChild(c);
  });fit();
 }
@@ -64,6 +65,7 @@ document.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.f){const[k,v]=[b.dataset.f,b.dataset.v];flt[k]=v;document.querySelectorAll(`[data-f=${k}]`).forEach(x=>x.classList.toggle("on",x===b));build();return;}
  const i=Number(b.dataset.i),p=POSTS[i],a=b.dataset.a;if(!p)return;
+ if(a==="toggle-publish"){const wrap=b.closest(".publish-wrap"),panel=wrap.querySelector(".publish-options"),open=panel.hidden;panel.hidden=!open;b.setAttribute("aria-expanded",String(open));wrap.classList.toggle("opened",open);return;}
  if(a==="copy"){try{await navigator.clipboard.writeText(cleanCap(p));toast("تم نسخ نص المنشور");}catch(e){toast("تعذر نسخ النص");}}
  if(a==="video"||a==="png"){const old=b.textContent;b.disabled=true;b.textContent="جارٍ التجهيز…";try{const blob=a==="video"?await getVideo(p,i):await getBlob(p);const ext=a==="video"?(blob.type.includes("mp4")?"mp4":"webm"):"png";dl(blob,`FOX-${i+1}.${ext}`);toast("تم تجهيز الملف وحفظه");}catch(e){toast("تعذر تجهيز الملف: "+e.message);}b.disabled=false;b.textContent=old;}
  if(a==="share"){b.disabled=true;const old=b.innerHTML;b.textContent="جارٍ التجهيز…";await publish(i,b.dataset.s);b.disabled=false;b.innerHTML=old;}
