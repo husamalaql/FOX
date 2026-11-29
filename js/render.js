@@ -10,5 +10,5 @@ function renderPost(p){
  <div class="bg"></div>${ph}<div class="shade"></div><div class="str s1"></div><div class="str s2"></div>
  <div class="top">${logo()}</div>
  <div class="body"><div class="kick">${p.kick}</div><h2>${p.title}</h2>${disc}${p.sub?`<div class="sub">${p.sub}</div>`:""}${chips?`<div class="chips">${chips}</div>`:""}</div>
- ${foot(p)}${p.big?"":rib()}${soc()}<div class="shine"></div></div>`;
+ ${foot(p)}${soc()}<div class="shine"></div></div>`;
 }
