@@ -357,3 +357,16 @@
   border-radius:15px!important;
  }
 }
+
+
+/* محاذاة قائمة منصات التواصل مع بداية زر النشر */
+.preview-tools .publish-options{
+ left:auto!important;
+ right:0!important;
+}
+@media(max-width:600px){
+ .preview-tools .publish-options{
+  left:auto!important;
+  right:9px!important;
+ }
+}
