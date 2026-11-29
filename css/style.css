@@ -12,7 +12,7 @@ header h1{font-size:1.5rem;font-weight:800}header h1 span{color:var(--y)}
 footer{text-align:center;padding:24px;color:#888;font-size:.85rem}footer a{color:var(--y)}
 /* ===== المنشور ===== */
 .post{position:relative;overflow:hidden;background:var(--k);color:#fff;font-size:calc(var(--W)/100*1px);width:calc(var(--W)*1px);height:calc(var(--H)*1px);direction:rtl;font-family:"Cairo","Tajawal",Tahoma,sans-serif;line-height:1.25}
-.sq{--W:1080;--H:1080}.st{--W:1080;--H:1920}.wd{--W:1200;--H:628}
+.sq{--W:1080;--H:1080}.st{--W:1080;--H:1920}.wd{--W:1200;--H:500}
 .bg{position:absolute;inset:0;background:radial-gradient(circle at 80% 90%,#2b2410,#0B0B0D 60%)}
 .ph{position:absolute;inset:0 0 auto 0;height:66%;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}.st .ph{height:62%}
 .phi{width:100%;height:100%;background-repeat:no-repeat}
@@ -43,3 +43,16 @@ h2{font-size:7.4em;font-weight:900;line-height:1.15;text-shadow:0 .08em .3em #00
 @keyframes kb{to{transform:scale(1.15)}}@keyframes in{from{opacity:0;transform:translateX(60px)}}@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-12deg)}}@keyframes pulse{50%{transform:scale(1.06)}}@keyframes sh{to{transform:translateX(120%)}}
 /* أفقي */
 .wd .body{right:4em;left:auto;width:50%;bottom:auto;top:15em}.wd .kick{font-size:2.6em}.wd h2{font-size:4.6em}.wd .disc small{font-size:2.6em}.wd .disc b{font-size:11em}.wd .sub{font-size:2.6em}.wd .chip{font-size:2.3em}.wd .foot{height:7em}.wd .foot .loc{font-size:1.8em}.wd .foot .cta{font-size:2.4em}.wd .top{left:auto;right:4em;top:2.4em}.wd .ph.frame{filter:none}
+
+/* تحسين الإعلان الأفقي وفق المرجع المرفق */
+.wd .ph{inset:0 auto 0 0;width:48%;height:100%;-webkit-mask-image:linear-gradient(90deg,#000 76%,transparent);mask-image:linear-gradient(90deg,#000 76%,transparent)}
+.wd .body{right:4em;left:auto;width:48%;top:8em;bottom:auto}
+.wd .soc{bottom:0!important;top:auto!important;height:5em;padding:.4em 2em}
+.wd .foot{bottom:5em!important;height:6.5em}
+.wd .top{top:2em}
+.wd .shade{background:linear-gradient(90deg,transparent 35%,rgba(11,11,13,.92) 49%)}
+.wd .disc{margin-top:.25em}
+.wd .sub{font-size:2.4em}
+.wd .chips{margin-top:.35em}
+.wd .s1,.wd .s2{height:115%;bottom:-8%}
+@media(max-width:760px){#grid{grid-template-columns:1fr}.card.wd,.card.hd{grid-column:auto}}
