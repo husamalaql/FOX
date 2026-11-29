@@ -13,11 +13,7 @@ function build(){
   <div class="meta"><div class="badges"><span>#${i+1}</span><span>${v?"🎬 فيديو":"🖼️ صورة"}</span><span>${FM[p.fmt]}</span>${p.tags.map(t=>`<span class="pl">${NAMES[t]}</span>`).join("")}</div>
   <pre class="cap">${cleanCap(p)}</pre>
   <div class="btns"><a class="action-link" href="preview.html?id=${i}">◉ عرض المنشور</a><button data-a="copy" data-i="${i}">📋 نسخ النص</button>${v?`<button data-a="video" data-i="${i}">🎬 تجهيز الفيديو</button>`:`<button data-a="png" data-i="${i}">⬇ تحميل PNG</button>`}</div>
-  <div class="publish-wrap"><button class="publish-main" data-a="toggle-publish" aria-expanded="false">نشر <span>⌄</span></button><div class="publish-options" hidden>
-   <button class="fb" data-a="share" data-s="fb" data-i="${i}" aria-label="النشر عبر فيسبوك">${IC.fb}</button>
-   <button class="tt" data-a="share" data-s="tt" data-i="${i}" aria-label="النشر عبر تيك توك">${IC.tt}</button>
-   <button class="wa" data-a="share" data-s="wa" data-i="${i}" aria-label="النشر عبر واتساب">${IC.wa}</button>
-  </div></div></div>`;
+</div>`;
   g.appendChild(c);
  });fit();
 }
