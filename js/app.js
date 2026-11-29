@@ -58,8 +58,9 @@ async function publish(i,s){
 document.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.f){const[k,v]=[b.dataset.f,b.dataset.v];flt[k]=v;document.querySelectorAll(`[data-f=${k}]`).forEach(x=>x.classList.toggle("on",x===b));build();return;}
- const i=Number(b.dataset.i),p=POSTS[i],a=b.dataset.a;if(!p)return;
+ const a=b.dataset.a;
  if(a==="toggle-publish"){const wrap=b.closest(".publish-wrap"),panel=wrap.querySelector(".publish-options"),open=panel.hidden;panel.hidden=!open;b.setAttribute("aria-expanded",String(open));wrap.classList.toggle("opened",open);return;}
+ const i=Number(b.dataset.i),p=POSTS[i];if(!p)return;
  if(a==="copy"){try{await navigator.clipboard.writeText(cleanCap(p));toast("تم نسخ نص المنشور");}catch(e){toast("تعذر نسخ النص");}}
  if(a==="video"||a==="png"){const old=b.textContent;b.disabled=true;b.textContent="جارٍ التجهيز…";try{const blob=a==="video"?await getVideo(p,i):await getBlob(p);const ext=a==="video"?(blob.type.includes("mp4")?"mp4":"webm"):"png";dl(blob,`FOX-${i+1}.${ext}`);toast("تم تجهيز الملف وحفظه");}catch(e){toast("تعذر تجهيز الملف: "+e.message);}b.disabled=false;b.textContent=old;}
  if(a==="share"){b.disabled=true;const old=b.innerHTML;b.textContent="جارٍ التجهيز…";await publish(i,b.dataset.s);b.disabled=false;b.innerHTML=old;}
