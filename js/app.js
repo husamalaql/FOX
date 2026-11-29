@@ -42,14 +42,37 @@ async function getVideo(p,i){
 const dl=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);};
 const urls={fb:STORE.fb,tt:"https://www.tiktok.com/upload",wa:"https://wa.me/?text="};
 async function publish(i,s){
- const p=POSTS[i],caption=cleanCap(p);let blob;const popup=window.open("about:blank","_blank");
- try{await navigator.clipboard.writeText(caption);}catch(e){}
- try{blob=p.kind==="vid"?await getVideo(p,i):await getBlob(p,i);}catch(e){toast("تعذر تجهيز الملف: "+e.message);return;}
+ const p=POSTS[i],caption=cleanCap(p);
+ let blob;
+ try{
+  toast("جارٍ تجهيز المنشور للمشاركة…");
+  blob=p.kind==="vid"?await getVideo(p,i):await getBlob(p);
+ }catch(e){toast("تعذر تجهيز الملف: "+e.message);return;}
  const ext=p.kind==="vid"?(blob.type.includes("mp4")?"mp4":"webm"):"png";
- dl(blob,`FOX-${i+1}.${ext}`);
- const target=s==="fb"?"https://www.facebook.com/":s==="tt"?"https://www.tiktok.com/upload":urls.wa+encodeURIComponent(caption);
- if(popup)popup.location.href=target;else toast("اسمح بفتح النوافذ المنبثقة لفتح المنصة المختارة.");
- toast("تم تجهيز الملف ونسخ النص وفتح المنصة المختارة. أرفق الصورة أو الفيديو ثم أكمل النشر.");
+ const mime=blob.type||(p.kind==="vid"?"video/webm":"image/png");
+ const file=new File([blob],`FOX-${i+1}.${ext}`,{type:mime});
+ /* Native file sharing sends the actual media and caption in one share action.
+    The operating system lets the user choose the destination app. */
+ if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+  try{
+   await navigator.share({files:[file],title:"منشور مركز FOX",text:caption});
+   toast("تم تسليم المنشور إلى نافذة المشاركة. اختر التطبيق وأكمل النشر داخله.");
+   return;
+  }catch(e){
+   if(e&&e.name==="AbortError"){toast("تم إلغاء المشاركة.");return;}
+   /* If native sharing fails, continue with the compatible download/open flow. */
+  }
+ }
+ try{await navigator.clipboard.writeText(caption);}catch(e){}
+ dl(blob,file.name);
+ const target=s==="fb"
+  ?`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}`
+  :s==="tt"
+   ?"https://www.tiktok.com/upload"
+   :urls.wa+encodeURIComponent(caption);
+ const popup=window.open(target,"_blank");
+ if(!popup)location.href=target;
+ toast("تم تحميل ملف المنشور ونسخ النص وفتح صفحة المنصة. أرفق الملف ثم أكمل النشر.");
 }
 document.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
