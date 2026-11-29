@@ -19,7 +19,7 @@ if(p){
  <pre class="social-caption">${cleanCap(p)}</pre>
  <div class="preview-tools"><div class="social-actions"><button id="copyCaption">نسخ النص</button><button id="downloadAsset">${p.kind==="vid"?"تحميل الفيديو":"تحميل الصورة"}</button></div>
  <div class="publish-wrap"><button class="publish-main" id="publishToggle" aria-expanded="false">نشر <span>⌄</span></button><div class="publish-options" id="publishOptions" hidden>
- <button class="fb" data-share="fb" aria-label="فيسبوك">${IC.fb}</button><button class="tt" data-share="tt" aria-label="تيك توك">${IC.tt}</button><button class="wa" data-share="wa" aria-label="واتساب">${IC.wa}</button></div></div>
+ <button class="fb" data-share="fb" aria-label="فيسبوك">${IC.fb}</button><button class="tt" data-share="tt" aria-label="تيك توك">${IC.tt}</button><button class="wa" data-share="wa" aria-label="واتساب">${IC.wa}</button></div></div></div>
  </article></div>`;
  const art=root.querySelector(".preview-art"),el=art.querySelector(".post");
  function sizeArt(){const k=Math.min(1,(art.clientWidth||innerWidth-32)/el.offsetWidth);el.style.transformOrigin="top center";el.style.transform="scale("+k+")";art.style.height=el.offsetHeight*k+"px";}
