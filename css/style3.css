@@ -187,3 +187,68 @@
  .preview-tools .publish-options{gap:16px!important}
  .preview-tools .publish-options button{width:50px!important;height:50px!important}
 }
+
+/* Final responsive preview toolbar layout */
+.preview-tools{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:stretch!important;
+ justify-content:stretch!important;
+ gap:10px!important;
+ width:100%;
+ box-sizing:border-box;
+}
+.preview-tools>.tool-btn,
+.preview-tools>.publish-wrap{
+ flex:1 1 0!important;
+ width:0!important;
+ min-width:0!important;
+ max-width:none!important;
+ margin:0!important;
+}
+.preview-tools>.tool-btn{
+ display:flex;align-items:center;justify-content:center;
+ min-height:46px;padding:8px 6px!important;
+ white-space:nowrap;box-sizing:border-box;
+}
+.preview-tools>.publish-wrap{position:relative!important;display:flex!important}
+.preview-tools .publish-main{
+ width:100%!important;height:100%;min-height:46px!important;
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ box-sizing:border-box;
+}
+.preview-tools .publish-main span{
+ margin:0!important;font-size:1.25rem!important;line-height:1;
+ font-weight:700;transition:transform .2s ease;
+}
+.preview-tools .publish-wrap.opened .publish-main span{transform:rotate(45deg)}
+/* Social icons float above the toolbar, centered across the available width */
+.preview-tools .publish-options{
+ position:absolute!important;
+ left:50%!important;right:auto!important;
+ bottom:calc(100% + 12px)!important;
+ transform:translateX(-50%)!important;
+ display:flex!important;flex-wrap:nowrap!important;
+ align-items:center;justify-content:center!important;
+ width:max-content!important;max-width:calc(100vw - 24px)!important;
+ gap:clamp(10px,3vw,20px)!important;
+ padding:0!important;margin:0!important;
+ background:transparent!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;
+}
+.preview-tools .publish-options[hidden]{display:none!important}
+.preview-tools .publish-options button{
+ flex:0 0 auto;width:54px!important;height:54px!important;
+ border-radius:50%!important;padding:10px!important;
+}
+@media(max-width:600px){
+ .preview-tools{
+  gap:8px!important;
+  padding:9px 10px calc(9px + env(safe-area-inset-bottom))!important;
+ }
+ .preview-tools>.tool-btn,.preview-tools .publish-main{
+  min-height:44px!important;font-size:.86rem!important;padding:7px 5px!important;
+ }
+ .preview-tools .publish-options{bottom:calc(100% + 13px)!important}
+ .preview-tools .publish-options button{width:50px!important;height:50px!important;padding:9px!important}
+}
