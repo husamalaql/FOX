@@ -57,3 +57,17 @@
 .soc svg{width:1.55em;height:1.55em}
 .wd .soc b,.hd .soc b{font-size:1.3em}
 .wd .soc svg,.hd .soc svg{width:1.4em;height:1.4em}
+
+.action-link,.back-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--y);color:#111;border-radius:30px;padding:7px 14px;font-weight:900;font-size:.86rem}
+.mini-ico{display:inline-flex;width:1.35em;height:1.35em;vertical-align:middle}.mini-ico svg{width:100%;height:100%}
+.sh button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.preview-page #preview{padding:24px 4%;max-width:1250px;margin:auto}
+.preview-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:26px;align-items:start}
+.preview-art{overflow:hidden;background:#050505;border:1px solid #333;border-radius:16px;display:flex;justify-content:center;align-items:flex-start}
+.preview-art .post{flex:none}
+.preview-copy{background:#17171b;border:1px solid #333;border-radius:16px;padding:20px}
+.preview-copy h2{font-size:1.2rem;margin-bottom:12px}
+.preview-copy .cap{max-height:none;white-space:pre-wrap;overflow:visible}
+.preview-copy .sh{margin-top:14px}
+.back-link{margin-top:18px}
+@media(max-width:850px){.preview-layout{grid-template-columns:1fr}.preview-art{width:100%}.preview-copy{width:100%}}
