@@ -67,3 +67,37 @@
 .preview-copy .sh{margin-top:14px}
 .back-link{margin-top:18px}
 @media(max-width:850px){.preview-layout{grid-template-columns:1fr}.preview-art{width:100%}.preview-copy{width:100%}}
+
+/* قائمة نشر موحدة بأيقونات كبيرة */
+.publish-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:stretch;gap:10px;min-width:150px}
+.publish-main{font:800 .95rem "Cairo",sans-serif!important;background:linear-gradient(135deg,#ffd34a,#f2a900)!important;color:#111!important;border:0!important;border-radius:14px!important;padding:11px 22px!important;min-width:150px;box-shadow:0 5px 18px #0005}
+.publish-main span{display:inline-block;margin-right:12px;transition:transform .2s}
+.publish-wrap.opened .publish-main span{transform:rotate(180deg)}
+.publish-options{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;background:#101014;border:1px solid #38383f;border-radius:16px;box-shadow:0 12px 30px #0009;animation:publishPop .18s ease-out}
+.publish-options[hidden]{display:none}
+.publish-options button{width:58px;height:58px;border:0;border-radius:17px;display:grid;place-items:center;cursor:pointer;transition:transform .18s,filter .18s}
+.publish-options button:hover{transform:translateY(-3px) scale(1.06);filter:brightness(1.12)}
+.publish-options svg{width:32px;height:32px;fill:currentColor}
+.publish-options .fb{background:#1877f2;color:white}.publish-options .tt{background:#050505;color:white;border:1px solid #555}.publish-options .wa{background:#20c968;color:white}
+@keyframes publishPop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+/* معاينة على هيئة منشور اجتماعي */
+.preview-page{min-height:100vh;background:#0e0e11}
+.preview-page #preview{max-width:760px;margin:0 auto;padding:18px 14px 50px}
+.real-post{width:100%;margin:auto}
+.back-button{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 18px;background:#222228;border:1px solid #414149;color:#fff;border-radius:12px;font:700 1rem "Cairo",sans-serif;cursor:pointer}
+.social-card{background:#17171b;border:1px solid #303038;border-radius:18px;overflow:hidden;box-shadow:0 12px 40px #0005}
+.social-head{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.social-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ffc21a;color:#101014;font:italic 900 17px Arial,sans-serif}
+.social-head strong{display:block;font-size:.95rem}.social-head small{display:block;color:#9b9ba4;font-size:.75rem}
+.social-more{margin-right:auto;color:#aaa;font-weight:900;letter-spacing:2px}
+.preview-art{width:100%;overflow:hidden;background:#050505;display:flex;justify-content:center;align-items:flex-start}
+.preview-art .post{flex:none}
+.social-caption{padding:16px 18px 8px;white-space:pre-wrap;overflow-wrap:anywhere;color:#f1f1f3;font:600 .95rem/1.9 "Cairo",sans-serif}
+.social-actions{display:flex;gap:9px;flex-wrap:wrap;padding:8px 16px 14px}
+.social-actions button{font:700 .88rem "Cairo",sans-serif;background:#292930;color:#fff;border:1px solid #41414a;border-radius:11px;padding:9px 14px;cursor:pointer}
+.social-card>.publish-wrap{display:flex;align-items:stretch;margin:0 16px 16px}
+.social-card>.publish-wrap .publish-main{width:100%}
+.social-card>.publish-wrap .publish-options{justify-content:space-evenly}
+@media(max-width:520px){.publish-options button{width:54px;height:54px}.social-caption{font-size:.9rem}.preview-page #preview{padding:10px 8px 30px}}
+/* تحريك صندوق الخصم بالنسبة إلى زر التسوق في تصاميم الفيديو */
+.v2 .row .btn{order:-1}
