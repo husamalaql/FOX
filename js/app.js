@@ -46,20 +46,14 @@ async function getVideo(p,i){
 const dl=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);};
 const urls={fb:STORE.fb,tt:"https://www.tiktok.com/upload",wa:"https://wa.me/?text="};
 async function publish(i,s){
- const p=POSTS[i],caption=cleanCap(p);let blob,file;
+ const p=POSTS[i],caption=cleanCap(p);let blob;
  try{await navigator.clipboard.writeText(caption);}catch(e){}
- try{
-  blob=p.kind==="vid"?await getVideo(p,i):await getBlob(p);
-  const ext=p.kind==="vid"?(blob.type.includes("mp4")?"mp4":"webm"):"png";
-  file=new File([blob],`FOX-${i+1}.${ext}`,{type:blob.type});
- }catch(e){toast("تعذر تجهيز الملف: "+e.message);return;}
- if(navigator.canShare&&navigator.canShare({files:[file]})){
-  try{await navigator.share({files:[file],text:caption,title:"FOX"});return;}catch(e){if(e.name==="AbortError")return;}
- }
- dl(blob,`FOX-${i+1}.${p.kind==="vid"?(blob.type.includes("mp4")?"mp4":"webm"):"png"}`);
- const u=s==="wa"?urls.wa+encodeURIComponent(caption):urls[s];
- window.open(u,"_blank");
- toast("تم نسخ النص وتجهيز الملف. أرفق الملف في المنصة لإكمال النشر.");
+ try{blob=p.kind==="vid"?await getVideo(p,i):await getBlob(p,i);}catch(e){toast("تعذر تجهيز الملف: "+e.message);return;}
+ const ext=p.kind==="vid"?(blob.type.includes("mp4")?"mp4":"webm"):"png";
+ dl(blob,`FOX-${i+1}.${ext}`);
+ const target=s==="fb"?"https://www.facebook.com/":s==="tt"?"https://www.tiktok.com/upload":urls.wa+encodeURIComponent(caption);
+ window.open(target,"_blank");
+ toast("تم تجهيز الملف ونسخ النص وفتح المنصة المختارة. أرفق الصورة أو الفيديو ثم أكمل النشر.");
 }
 document.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
