@@ -2,7 +2,7 @@ const NAMES={facebook:"فيسبوك",tiktok:"تيك توك",whatsapp:"واتسا
 let flt={t:"all",k:"all"};
 const toast=m=>{const t=document.getElementById("toast");if(!t)return alert(m);t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",5000);};
 const HASHES="#ملابس #رجالي #شتوية #ولادي #شبابي";
-const cleanCap=p=>{const base=p.cap.replace(/^(إعلان|غلاف|ستوري|🎬)[^\\n]*\\n\\n?/,"").replace(/تعال اليوم[!.،]?/g,"").trim();return base.replace(/(?:#ملابس\\s+#رجالي\\s+#شتوية\\s+#ولادي\\s+#شبابي)+/g,"").trim()+"\\n\\n"+HASHES;};
+const cleanCap=p=>{const base=p.cap.replace(/^(إعلان|غلاف|ستوري|🎬)[^\n]*\n\n?/,"").replace(/تعال اليوم[!.،]?/g,"").trim();return base.replace(/(?:#ملابس\s+#رجالي\s+#شتوية\s+#ولادي\s+#شبابي)+/g,"").trim()+"\n\n"+HASHES;};
 function build(){
  const g=document.getElementById("grid");if(!g)return;g.innerHTML="";
  POSTS.forEach((p,i)=>{
