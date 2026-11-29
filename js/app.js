@@ -46,13 +46,13 @@ async function getVideo(p,i){
 const dl=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);};
 const urls={fb:STORE.fb,tt:"https://www.tiktok.com/upload",wa:"https://wa.me/?text="};
 async function publish(i,s){
- const p=POSTS[i],caption=cleanCap(p);let blob;
+ const p=POSTS[i],caption=cleanCap(p);let blob;const popup=window.open("about:blank","_blank");
  try{await navigator.clipboard.writeText(caption);}catch(e){}
  try{blob=p.kind==="vid"?await getVideo(p,i):await getBlob(p,i);}catch(e){toast("تعذر تجهيز الملف: "+e.message);return;}
  const ext=p.kind==="vid"?(blob.type.includes("mp4")?"mp4":"webm"):"png";
  dl(blob,`FOX-${i+1}.${ext}`);
  const target=s==="fb"?"https://www.facebook.com/":s==="tt"?"https://www.tiktok.com/upload":urls.wa+encodeURIComponent(caption);
- window.open(target,"_blank");
+ if(popup)popup.location.href=target;else toast("اسمح بفتح النوافذ المنبثقة لفتح المنصة المختارة.");
  toast("تم تجهيز الملف ونسخ النص وفتح المنصة المختارة. أرفق الصورة أو الفيديو ثم أكمل النشر.");
 }
 document.addEventListener("click",async e=>{
