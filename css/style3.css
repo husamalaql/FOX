@@ -101,3 +101,60 @@
 @media(max-width:520px){.publish-options button{width:54px;height:54px}.social-caption{font-size:.9rem}.preview-page #preview{padding:10px 8px 30px}}
 /* تحريك صندوق الخصم بالنسبة إلى زر التسوق في تصاميم الفيديو */
 .v2 .row .btn{order:-1}
+
+/* واجهة نشر محسنة: زر رئيسي واضح وقائمة شعارات مستقلة */
+.publish-wrap{min-width:0;width:100%;max-width:250px;gap:8px}
+.publish-main{width:100%;min-height:48px;border-radius:13px!important;font-size:1rem!important;letter-spacing:.1px;display:flex;align-items:center;justify-content:center;gap:12px}
+.publish-main span{margin:0;font-size:1.15rem}
+.publish-options{width:100%;display:flex;justify-content:center;gap:16px;padding:13px 15px;border-radius:17px;background:#17171d;border:1px solid #44444d}
+.publish-options button{width:58px;height:58px;border-radius:50%;padding:12px;box-shadow:0 5px 13px #0006}
+.publish-options button svg{width:100%;height:100%;display:block;fill:initial}
+.publish-options .fb{background:#1877f2!important;color:#fff!important}
+.publish-options .tt{background:#080808!important;color:#fff!important;border:1px solid #41414a}
+.publish-options .wa{background:#20c968!important;color:#fff!important}
+.publish-options button:focus-visible,.publish-main:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.card .publish-wrap{margin-top:12px;max-width:230px}
+.card .publish-options{background:#111116}
+.preview-page #preview{width:100%;max-width:850px;padding:14px 12px 110px}
+.real-post{width:100%;max-width:100%}
+.social-card{width:100%;border-radius:18px}
+.preview-art{width:100%;min-height:0;border:0;border-radius:0}
+.preview-art .post{flex:none;max-width:none}
+.preview-tools{position:sticky;bottom:0;z-index:20;display:flex;flex-direction:column;gap:9px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(17,17,21,.97);border-top:1px solid #3a3a43;backdrop-filter:blur(14px)}
+.preview-tools .social-actions{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.preview-tools .social-actions button{min-height:44px;border-radius:12px;background:#292930;color:#fff;border:1px solid #494952}
+.preview-tools .publish-wrap{width:100%;max-width:none;display:flex;align-items:stretch;margin:0}
+.preview-tools .publish-main{width:100%;min-height:48px}
+.preview-tools .publish-options{width:100%;justify-content:space-evenly}
+.back-button{position:sticky;top:8px;z-index:22;margin:0 0 10px 0;box-shadow:0 3px 12px #0008}
+.social-head{padding:12px 14px}
+.social-caption{font-size:1rem;line-height:1.85;padding:14px 16px}
+@media(max-width:600px){
+ body.preview-page{padding:0}
+ .preview-page #preview{max-width:none;padding:0 0 calc(110px + env(safe-area-inset-bottom))}
+ .real-post{width:100%;margin:0}
+ .social-card{border:0;border-radius:0;box-shadow:none;background:#111115}
+ .social-head{padding:10px 13px}
+ .preview-art{width:100%;overflow:hidden;background:#050505}
+ .social-caption{font-size:.92rem;line-height:1.8;padding:12px 14px}
+ .preview-tools{position:fixed;left:0;right:0;bottom:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:8px}
+ .preview-tools .social-actions button{font-size:.88rem}
+ .preview-tools .publish-options button{width:58px;height:58px}
+ .back-button{margin:8px 10px 8px;top:5px}
+}
+@media(min-width:601px){
+ .preview-tools{border-radius:0 0 16px 16px}
+}
+/* V3 video: keep discount block above lower shopping/location strip */
+.v3 .dsc{z-index:6}
+.v3 .strip{z-index:4}
+.v3 .lc{z-index:5}
+.v3.vid .dsc{top:18em;right:3em;width:43em}
+.v3.vid .ban{position:relative;z-index:2}
+.v3.vid .brush{position:relative;z-index:1}
+.v3.vid .lc{bottom:5.6em}
+.v3.vid .strip{bottom:13.6em}
+@media(max-width:600px){
+ .card .publish-wrap{max-width:none}
+ .card .publish-options{gap:12px}
+}
