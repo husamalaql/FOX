@@ -18,7 +18,7 @@ if(p){
  <div class="preview-art">${renderPost(p)}</div>
  <pre class="social-caption">${cleanCap(p)}</pre>
  <div class="preview-tools"><button class="tool-btn" id="copyCaption">نسخ</button><button class="tool-btn" id="downloadAsset">تحميل</button>
- <div class="publish-wrap"><button class="publish-main" id="publishToggle" aria-expanded="false">نشر <span>⌄</span></button><div class="publish-options" id="publishOptions" hidden>
+ <div class="publish-wrap"><button class="publish-main" id="publishToggle" aria-expanded="false">نشر <span aria-hidden="true">＋</span></button><div class="publish-options" id="publishOptions" hidden>
  <button class="fb" data-share="fb" aria-label="فيسبوك">${IC.fb}</button><button class="tt" data-share="tt" aria-label="تيك توك">${IC.tt}</button><button class="wa" data-share="wa" aria-label="واتساب">${IC.wa}</button></div></div></div>
  </article></div>`;
  const art=root.querySelector(".preview-art"),el=art.querySelector(".post");
