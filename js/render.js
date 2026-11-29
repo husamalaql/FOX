@@ -6,7 +6,7 @@ function renderPost(p){
  const ph=`<div class="ph ${f.frame?"frame":""}"><div class="phi" style="background-image:url(${f.src});background-size:${bs};background-position:${bp}"></div></div>`;
  const chips=(p.chips||[]).map(c=>`<span class="chip">${c}</span>`).join("");
  const disc=p.big?`<div class="disc"><small>${p.pre}</small><b>${p.big}</b></div>`:"";
- return `<div class="post ${p.fmt} ${p.tone==="y"?"ty":""} ${p.kind==="vid"?"vid":""}">
+ return `<div class="post ${p.fmt}${p.ad?" ad":""} ${p.tone==="y"?"ty":""} ${p.kind==="vid"?"vid":""}">
  <div class="bg"></div>${ph}<div class="shade"></div><div class="str s1"></div><div class="str s2"></div>
  <div class="top">${logo()}</div>
  <div class="body"><div class="kick">${p.kick}</div><h2>${p.title}</h2>${disc}${p.sub?`<div class="sub">${p.sub}</div>`:""}${chips?`<div class="chips">${chips}</div>`:""}</div>

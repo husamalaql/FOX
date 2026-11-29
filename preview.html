@@ -6,7 +6,7 @@
 <body class="preview-page">
 <main id="preview"></main><div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="js/data.js"></script><script src="js/logo.js"></script><script src="js/render.js"></script><script src="js/render2.js"></script><script src="js/render3.js"></script><script src="js/data2.js"></script><script src="js/data3.js"></script><script src="js/data4.js"></script><script src="js/app.js"></script>
+<script src="js/data.js"></script><script src="js/logo.js"></script><script src="js/render.js"></script><script src="js/render2.js"></script><script src="js/render3.js"></script><script src="js/data2.js"></script><script src="js/data3.js"></script><script src="js/data4.js"></script><script src="js/data5.js"></script><script src="js/app.js"></script>
 <script>
 const q=new URLSearchParams(location.search),id=Number(q.get("id")),p=POSTS[id],root=document.getElementById("preview");
 function back(){if(history.length>1)history.back();else location.href="index.html";}
@@ -22,8 +22,10 @@ if(p){
  <button class="fb" data-share="fb" aria-label="فيسبوك">${IC.fb}</button><button class="tt" data-share="tt" aria-label="تيك توك">${IC.tt}</button><button class="wa" data-share="wa" aria-label="واتساب">${IC.wa}</button></div></div></div>
  </article></div>`;
  const art=root.querySelector(".preview-art"),el=art.querySelector(".post");
- function sizeArt(){const k=Math.min(1,(art.clientWidth||innerWidth-32)/el.offsetWidth);el.style.transformOrigin="top center";el.style.transform="scale("+k+")";art.style.height=el.offsetHeight*k+"px";}
+ let useVideo=false;
+ function sizeArt(){if(useVideo)return;const k=Math.min(1,(art.clientWidth||innerWidth-32)/el.offsetWidth);el.style.transformOrigin="top center";el.style.transform="scale("+k+")";art.style.height=el.offsetHeight*k+"px";}
  sizeArt();addEventListener("resize",sizeArt);
+ if(p.kind==="vid"){const v=document.createElement("video");v.src="videos/FOX-"+(id+1)+".mp4";v.preload="auto";v.controls=true;v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;v.style.cssText="width:100%;display:block;background:#000;max-height:80vh";v.onloadeddata=()=>{useVideo=true;art.style.height="auto";art.replaceChildren(v);};}
  document.getElementById("goBack").onclick=back;
  document.getElementById("copyCaption").onclick=()=>navigator.clipboard.writeText(cleanCap(p)).then(()=>toast("تم نسخ النص")).catch(()=>toast("تعذر نسخ النص"));
  document.getElementById("downloadAsset").onclick=async()=>{const b=document.getElementById("downloadAsset");b.disabled=true;try{const blob=p.kind==="vid"?await getVideo(p,id):await getBlob(p);const ext=p.kind==="vid"?(blob.type.includes("mp4")?".mp4":".webm"):".png";dl(blob,"FOX-"+(id+1)+ext);toast("تم تجهيز الملف");}catch(e){toast("تعذر تجهيز الملف: "+e.message);}b.disabled=false;};

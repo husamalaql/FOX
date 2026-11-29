@@ -1,21 +1,26 @@
 const NAMES={facebook:"فيسبوك",tiktok:"تيك توك",whatsapp:"واتساب",ads:"إعلان ممول"},FM={hd:"1280×720",sq:"1080×1080",st:"1080×1920",wd:"1200×500"};
+const fmLabel=p=>p.fmt==="wd"?(p.ad?"1200×628 إعلان":"1200×500 غلاف"):FM[p.fmt];
+const dims=p=>p.fmt==="wd"?[1200,p.ad?628:500]:p.fmt==="sq"?[1080,1080]:p.fmt==="st"?[1080,1920]:[1280,720];
+let io=null;
 let flt={t:"all",k:"all"};
 const toast=m=>{const t=document.getElementById("toast");if(!t)return alert(m);t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",5000);};
-const HASHES="#ملابس #رجالي #شتوية #ولادي #شبابي";
-const cleanCap=p=>{const base=p.cap.replace(/^(إعلان|غلاف|ستوري|🎬)[^\n]*\n\n?/,"").replace(/تعال اليوم[!.،]?/g,"").trim();return base.replace(/(?:#ملابس\s+#رجالي\s+#شتوية\s+#ولادي\s+#شبابي)+/g,"").trim()+"\n\n"+HASHES;};
+const cleanCap=p=>p.cap.replace(/^(إعلان|غلاف|ستوري|🎬)[^\n]*\n\n?/,"").trim();
 function build(){
  const g=document.getElementById("grid");if(!g)return;g.innerHTML="";
  POSTS.forEach((p,i)=>{
   if(flt.t!=="all"&&!p.tags.includes(flt.t))return;
   if(flt.k!=="all"&&p.kind!==flt.k&&p.fmt!==flt.k&&!(flt.k==="v2"&&p.v2&&!p.v3)&&!(flt.k==="v3"&&p.v3))return;
   const v=p.kind==="vid",c=document.createElement("article");c.className="card "+p.fmt;
-  c.innerHTML=`<div class="view"><div class="scale">${renderPost(p)}</div></div>
-  <div class="meta"><div class="badges"><span>#${i+1}</span><span>${v?"🎬 فيديو":"🖼️ صورة"}</span><span>${FM[p.fmt]}</span>${p.tags.map(t=>`<span class="pl">${NAMES[t]}</span>`).join("")}</div>
+  c.innerHTML=`<div class="view" data-i="${i}" style="aspect-ratio:${dims(p).join("/")}"><div class="scale"></div></div>
+  <div class="meta"><div class="badges"><span>#${i+1}</span><span>${v?"🎬 فيديو":"🖼️ صورة"}</span><span>${fmLabel(p)}</span>${p.tags.map(t=>`<span class="pl">${NAMES[t]}</span>`).join("")}</div>
   <pre class="cap">${cleanCap(p)}</pre>
   <div class="btns"><a class="action-link" href="preview.html?id=${i}">◉ عرض المنشور</a></div>
 </div>`;
   g.appendChild(c);
- });fit();
+ });
+ if(io)io.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;v.querySelector(".scale").innerHTML=renderPost(POSTS[+v.dataset.i]);fit();io.unobserve(v);}),{rootMargin:"700px"});
+ g.querySelectorAll(".view").forEach(v=>io.observe(v));
 }
 function fit(){document.querySelectorAll(".card .view").forEach(v=>{const po=v.querySelector(".post"),s=v.querySelector(".scale");if(!po||!s)return;const k=v.clientWidth/po.offsetWidth;s.style.transform=`scale(${k})`;v.style.height=po.offsetHeight*k+"px";});}
 async function getBlob(p){
@@ -23,21 +28,9 @@ async function getBlob(p){
  try{await document.fonts.ready;const cv=await html2canvas(st.firstElementChild,{scale:1,useCORS:true,backgroundColor:null});return await new Promise(r=>cv.toBlob(r,"image/png"));}finally{st.remove();}
 }
 async function getVideo(p,i){
- if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw Error("متصفحك لا يدعم تجهيز الفيديو");
- const holder=document.createElement("div");holder.style.cssText="position:fixed;left:-20000px;top:0;width:max-content";holder.innerHTML=renderPost(p);document.body.appendChild(holder);
- const el=holder.firstElementChild;el.classList.add("vid");
- const w=el.offsetWidth,h=el.offsetHeight,cv=document.createElement("canvas");cv.width=w;cv.height=h;const ctx=cv.getContext("2d");
- const stream=cv.captureStream(24),types=["video/mp4;codecs=h264","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
- const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||"";const rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined),chunks=[];
- rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
- const done=new Promise((resolve,reject)=>{rec.onerror=()=>reject(rec.error||Error("فشل تسجيل الفيديو"));rec.onstop=()=>resolve(new Blob(chunks,{type:rec.mimeType||"video/webm"}));});
- rec.start();
- try{
-  await document.fonts.ready;
-  for(let n=0;n<36;n++){const frame=await html2canvas(el,{scale:1,useCORS:true,backgroundColor:"#0b0b0d"});ctx.clearRect(0,0,w,h);ctx.drawImage(frame,0,0,w,h);await new Promise(r=>setTimeout(r,150));}
-  rec.stop();return await done;
- }catch(e){if(rec.state!=="inactive")rec.stop();throw e;}
- finally{stream.getTracks().forEach(t=>t.stop());holder.remove();}
+ const r=await fetch("videos/FOX-"+(i+1)+".mp4");
+ if(!r.ok)throw Error("ملف الفيديو غير موجود في مجلد videos");
+ return new Blob([await r.blob()],{type:"video/mp4"});
 }
 const dl=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);};
 const urls={fb:STORE.fb,tt:"https://www.tiktok.com/upload",wa:"https://wa.me/?text="};
@@ -66,13 +59,13 @@ async function publish(i,s){
  try{await navigator.clipboard.writeText(caption);}catch(e){}
  dl(blob,file.name);
  const target=s==="fb"
-  ?`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}`
+  ?STORE.fb
   :s==="tt"
    ?"https://www.tiktok.com/upload"
    :urls.wa+encodeURIComponent(caption);
  const popup=window.open(target,"_blank");
  if(!popup)location.href=target;
- toast("تم تحميل ملف المنشور ونسخ النص وفتح صفحة المنصة. أرفق الملف ثم أكمل النشر.");
+ toast(s==="fb"?"تم تحميل الملف ونسخ النص وفتح صفحتك: أنشئ منشوراً جديداً، ألصق النص وأرفق الملف.":s==="tt"?"تم تحميل الملف ونسخ النص: ارفع الملف في تيك توك والصق النص.":"تم تحميل الملف: اختر جهة الاتصال أو القناة وأرفقه مع النص.");
 }
 document.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
