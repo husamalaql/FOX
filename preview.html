@@ -17,7 +17,7 @@ if(p){
  <div class="social-head"><div class="social-avatar">FOX</div><div><strong>مركز FOX للملابس</strong><small>منشور الآن</small></div><span class="social-more">•••</span></div>
  <div class="preview-art">${renderPost(p)}</div>
  <pre class="social-caption">${cleanCap(p)}</pre>
- <div class="social-actions"><button id="copyCaption">📋 نسخ النص</button><button id="downloadAsset">${p.kind==="vid"?"🎬 تحميل الفيديو":"⬇ تحميل الصورة"}</button></div>
+ <div class="preview-tools"><div class="social-actions"><button id="copyCaption">نسخ النص</button><button id="downloadAsset">${p.kind==="vid"?"تحميل الفيديو":"تحميل الصورة"}</button></div>
  <div class="publish-wrap"><button class="publish-main" id="publishToggle" aria-expanded="false">نشر <span>⌄</span></button><div class="publish-options" id="publishOptions" hidden>
  <button class="fb" data-share="fb" aria-label="فيسبوك">${IC.fb}</button><button class="tt" data-share="tt" aria-label="تيك توك">${IC.tt}</button><button class="wa" data-share="wa" aria-label="واتساب">${IC.wa}</button></div></div>
  </article></div>`;
