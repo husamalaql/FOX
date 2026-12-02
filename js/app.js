@@ -1,6 +1,6 @@
 const NAMES={facebook:"فيسبوك",tiktok:"تيك توك",whatsapp:"واتساب",ads:"إعلان ممول"},FM={hd:"1280×720",sq:"1080×1080",st:"1080×1920",wd:"1200×500"};
 const fmLabel=p=>p.fmt==="wd"?(p.ad?"1200×628 إعلان":"1200×500 غلاف"):FM[p.fmt];
-const dims=p=>p.fmt==="wd"?[1200,p.ad?628:500]:p.fmt==="sq"?[1080,1080]:p.fmt==="st"?[1080,1920]:[1280,720];
+const dims=p=>p.v5?[720,1920]:p.fmt==="wd"?[1200,p.ad?628:500]:p.fmt==="sq"?[1080,1080]:p.fmt==="st"?[1080,1920]:[1280,720];
 let io=null;
 let flt={t:"all",k:"all"};
 const toast=m=>{const t=document.getElementById("toast");if(!t)return alert(m);t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",5000);};
