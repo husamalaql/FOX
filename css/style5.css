@@ -1,21 +1,50 @@
-.post.v5{width:1080px;height:1920px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 38%,#3b1808 0,#130c08 54%,#050505 100%);color:#fff;font-family:Cairo,Tahoma,sans-serif}
-.v5:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(132deg,transparent 0 110px,#ff8a0020 112px,#ff8a0000 145px),radial-gradient(ellipse at 0 0,#ff9c19 0,transparent 34%),radial-gradient(ellipse at 100% 100%,#e64a00 0,transparent 30%)}
-.fox5-rays{position:absolute;inset:-20%;z-index:-1;background:conic-gradient(from 220deg at 0 0,transparent 0 15deg,#ffb32b55 16deg,transparent 24deg,transparent 45deg,#ed5b0a44 47deg,transparent 58deg);opacity:.8}
-.fox5-head{position:absolute;top:38px;left:38px;right:38px;height:215px;border:5px solid #f9a21a;border-radius:48px;background:linear-gradient(115deg,#080808,#24201b 55%,#080808);display:flex;align-items:center;justify-content:center;gap:30px;box-shadow:0 15px 40px #000}
-.fox5-logo .lg{transform:scale(1.45);transform-origin:center}.fox5-logo .lg small{display:none}.fox5-brand{font-size:57px;font-weight:900;text-align:center;line-height:1.15;text-shadow:0 5px 10px #000}.fox5-brand small{display:block;color:#ffb32b;font-size:48px}
-.fox5-kicker{position:absolute;top:290px;left:75px;right:75px;text-align:center;font-size:34px;font-weight:900;color:#fff;background:linear-gradient(90deg,#b82b00,#f06a00,#b82b00);border:3px solid #ffc35c;border-radius:45px;padding:14px 20px;box-shadow:0 12px 28px #000}
-.fox5-title{position:absolute;top:400px;left:55px;right:55px;text-align:center;font-size:92px;font-weight:900;line-height:1.16;text-shadow:0 6px 0 #782500,0 12px 24px #000}
-.fox5-ribbon{position:absolute;top:640px;left:90px;right:90px;min-height:115px;display:grid;place-items:center;text-align:center;padding:12px 25px;background:linear-gradient(180deg,#ffbf31,#ed6500);color:#17100a;border:5px solid #fff0bf;border-radius:20px 45px 20px 45px;font-size:53px;font-weight:900;box-shadow:0 12px 28px #000}
-.fox5-art{position:absolute;top:790px;left:105px;right:105px;height:520px;display:grid;place-items:center;background:radial-gradient(ellipse,#5b2a0caa,transparent 68%);filter:drop-shadow(0 20px 22px #000)}
-.fox5-art svg{width:100%;height:100%;overflow:visible}
-.fox5-sub{position:absolute;top:1320px;left:65px;right:65px;text-align:center;font-size:42px;font-weight:900;color:#fff;line-height:1.35;text-shadow:0 5px 10px #000}
-.fox5-cats{position:absolute;top:1435px;left:60px;right:60px;display:flex;justify-content:center;gap:18px}
-.fox5-cats span{background:linear-gradient(#ffb92d,#e65c00);color:#160e07;border:4px solid #fff0c5;border-radius:35px;padding:12px 30px;font-size:37px;font-weight:900;box-shadow:0 8px 18px #000}
-.fox5-off{position:absolute;top:1535px;left:155px;right:155px;height:155px;display:flex;align-items:center;justify-content:center;gap:24px;background:linear-gradient(110deg,#fff,#eee);border:9px solid #f9a21a;border-radius:40px;color:#e3291d;box-shadow:0 15px 35px #000}
-.fox5-off small{font-size:31px;font-weight:900;color:#111;max-width:180px;text-align:center;line-height:1.2}.fox5-off b{font:italic 900 130px/.95 Arial,sans-serif;text-shadow:4px 5px 0 #aaa}.fox5-off em{font-size:65px;font-style:normal}
-.fox5-footer{position:absolute;bottom:0;left:0;right:0;height:220px;background:linear-gradient(180deg,#fff,#fff 72%,#ff9b17 72%,#e95700);border-top:8px solid #ffad28;color:#111;text-align:center;padding:16px 20px 0}
-.fox5-address{font-size:29px;font-weight:900;line-height:1.3}.fox5-phone{display:flex;justify-content:center;align-items:center;gap:20px;font-size:26px;font-weight:900}.fox5-phone b{font:900 39px Arial,sans-serif;direction:ltr}
-.fox5-socials{display:flex;justify-content:center;gap:18px;margin-top:8px}.fox5-social{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;padding:8px;box-sizing:border-box}.fox5-social svg{width:100%;height:100%}.fox5-social.wa{background:#1da94b}.fox5-social.tt{background:#050505}.fox5-social.fb{background:#1877f2}.fox5-social.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
-.fox5-follow{font-size:19px;font-weight:900;color:#fff;text-shadow:0 1px 3px #6a2600}.fox5-count{position:absolute;top:270px;left:35px;color:#fff9;font-size:25px;font-weight:900}
-.v5-bags .fox5-art{transform:rotate(-3deg)}.v5-hanger .fox5-art{transform:scale(.94)}.v5-fold .fox5-ribbon,.v5-star .fox5-ribbon{background:linear-gradient(180deg,#ffe07a,#f5a300)}.v5-jackets .fox5-art,.v5-shirts .fox5-art{left:145px;right:145px}.v5-cart .fox5-art{transform:scale(.9)}.v5-clock .fox5-art{transform:rotate(5deg)}.v5-people .fox5-art{top:790px;height:480px}.v5-percent .fox5-art{top:820px;height:440px}
+/* FOX campaign template — reference-matched narrow portrait format */
+.post.v5{width:720px;height:1920px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#351307 0,#160905 57%,#050505 100%);color:#fff;font-family:Cairo,Tahoma,sans-serif;box-sizing:border-box}
+.v5 *{box-sizing:border-box}
+.v5:before{content:"";position:absolute;inset:0;z-index:-1;background:
+ radial-gradient(ellipse at 0 0,#ffb12a 0,transparent 28%),
+ radial-gradient(ellipse at 100% 0,#f65a00 0,transparent 24%),
+ radial-gradient(ellipse at 100% 100%,#fa5b00 0,transparent 27%),
+ repeating-linear-gradient(130deg,transparent 0 90px,#ff9b1820 92px,transparent 116px)}
+.v5:after{content:"";position:absolute;inset:12px;border:3px solid #ff9d19;border-radius:8px;pointer-events:none;z-index:8;box-shadow:inset 0 0 25px #ff7b0025}
+.fox5-rays{position:absolute;inset:0;z-index:0;background:linear-gradient(125deg,transparent 0 12%,#ff9c18b8 12.5%,#ff6c00 15%,transparent 20%),linear-gradient(145deg,transparent 0 86%,#ff9c18aa 86.5%,#ff6c00 90%,transparent 95%);opacity:.9}
+.fox5-head{position:absolute;z-index:2;top:25px;left:28px;right:28px;height:190px;border:4px solid #ff9d17;border-radius:18px;background:radial-gradient(ellipse,#29221d,#050505 72%);display:flex;align-items:center;justify-content:center;gap:15px;box-shadow:0 10px 25px #000,inset 0 0 25px #ff8a0033}
+.fox5-logo .lg{transform:scale(1.05);transform-origin:center}.fox5-logo .lg small{display:none}
+.fox5-brand{font-size:43px;font-weight:900;text-align:center;line-height:1.08;text-shadow:0 3px 5px #000}.fox5-brand small{display:block;color:#fff;font-size:37px}
+.fox5-kicker{position:absolute;z-index:3;top:235px;left:45px;right:45px;text-align:center;font-size:27px;font-weight:900;color:#fff;background:linear-gradient(90deg,#b51b00,#f24b00,#b51b00);border:2px solid #ffb72d;border-radius:28px;padding:8px 12px;box-shadow:0 7px 18px #000}
+.fox5-title{position:absolute;z-index:3;top:325px;left:32px;right:32px;text-align:center;font-size:65px;font-weight:900;line-height:1.12;color:#fff;text-shadow:0 4px 0 #772000,0 8px 15px #000}
+.fox5-ribbon{position:absolute;z-index:4;top:505px;left:45px;right:45px;min-height:100px;display:grid;place-items:center;text-align:center;padding:9px 20px;background:linear-gradient(180deg,#ffcf39,#f68a00 65%,#d94a00);color:#15100a;border:4px solid #fff0b8;border-radius:8px 28px 8px 28px;font-size:39px;font-weight:900;box-shadow:0 9px 20px #000;transform:rotate(-1deg)}
+.fox5-art{position:absolute;z-index:2;top:640px;left:45px;right:45px;height:550px;display:grid;place-items:center;background:radial-gradient(ellipse,#85400e99 0,transparent 70%);filter:drop-shadow(0 17px 15px #000)}
+.fox5-art:before{content:"";position:absolute;left:0;right:0;bottom:8px;height:18px;border-radius:50%;background:#ff9c18;filter:blur(15px);opacity:.7}
+.fox5-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 7px #000)}
+.fox5-sub{position:absolute;z-index:4;top:1190px;left:35px;right:35px;text-align:center;font-size:30px;font-weight:900;color:#fff;line-height:1.25;text-shadow:0 4px 8px #000}
+.fox5-cats{position:absolute;z-index:4;top:1290px;left:28px;right:28px;display:flex;justify-content:center;gap:10px}
+.fox5-cats span{background:linear-gradient(#ffbd31,#ec6000);color:#160e07;border:2px solid #fff0c5;border-radius:20px;padding:8px 18px;font-size:27px;font-weight:900;box-shadow:0 5px 12px #000}
+.fox5-off{position:absolute;z-index:4;top:1390px;left:65px;right:65px;height:150px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(110deg,#fff,#e9e9e9);border:6px solid #ff9d17;border-radius:23px;color:#df211b;box-shadow:0 10px 25px #000}
+.fox5-off small{font-size:23px;font-weight:900;color:#111;max-width:130px;text-align:center;line-height:1.15}
+.fox5-off b{font:italic 900 110px/.95 Arial,sans-serif;text-shadow:3px 4px 0 #aaa}.fox5-off em{font-size:54px;font-style:normal}
+.fox5-footer{position:absolute;z-index:5;bottom:0;left:0;right:0;height:270px;background:linear-gradient(180deg,#fff 0,#fff 78%,#ff9b17 78%,#e95700 100%);border-top:7px solid #ffad28;color:#111;text-align:center;padding:16px 16px 0}
+.fox5-address{font-size:22px;font-weight:900;line-height:1.35}
+.fox5-phone{display:flex;justify-content:center;align-items:center;gap:12px;font-size:21px;font-weight:900}
+.fox5-phone b{font:900 31px Arial,sans-serif;direction:ltr}
+.fox5-socials{display:flex;justify-content:center;gap:13px;margin-top:8px}
+.fox5-social{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;padding:7px;box-sizing:border-box}
+.fox5-social svg{width:100%;height:100%}
+.fox5-social.wa{background:#1da94b}.fox5-social.tt{background:#050505}.fox5-social.fb{background:#1877f2}.fox5-social.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.fox5-follow{font-size:17px;font-weight:900;color:#fff;text-shadow:0 1px 3px #6a2600}
+.fox5-count{position:absolute;z-index:7;top:235px;left:22px;color:#fff9;font-size:18px;font-weight:900}
+.v5-bags .fox5-art{top:665px;transform:scale(1.03)}
+.v5-hanger .fox5-art{top:650px;transform:scale(.95)}
+.v5-fold .fox5-art{top:680px;height:520px}
+.v5-jackets .fox5-art,.v5-shirts .fox5-art{top:660px;left:75px;right:75px;height:530px}
+.v5-cart .fox5-art{top:690px;transform:scale(.92)}
+.v5-clock .fox5-art{top:680px;transform:scale(.9)}
+.v5-star .fox5-art{top:700px;height:500px;transform:scale(.9)}
+.v5-people .fox5-art{top:655px;height:540px}
+.v5-percent .fox5-art{top:720px;height:450px}
 .v5-percent .fox5-art svg text{font-size:380px}
+.v5-bags .fox5-ribbon,.v5-star .fox5-ribbon{background:linear-gradient(#ffe16c,#f4a000)}
+.v5-hanger .fox5-off,.v5-percent .fox5-off{border-color:#ef3422}
+.v5-people .fox5-title{font-size:56px}
+.v5-people .fox5-ribbon{font-size:35px}
+.v5-cart .fox5-title,.v5-clock .fox5-title{font-size:59px}
