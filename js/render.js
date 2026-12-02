@@ -1,5 +1,6 @@
 const foot=p=>p.foot==="cta"?`<div class="foot"><span class="cta">تسوق الآن ◂</span><span class="loc">📍 ${STORE.short}</span></div>`:`<div class="foot"><span class="cta">تسوق الآن ◂</span><span class="loc">📍 ${STORE.loc}</span>${STORE.phone?`<span class="ph2">${STORE.phone}</span>`:""}</div>`;
 function renderPost(p){
+ if(p.v4)return renderPost4(p);
  if(p.v3)return renderPost3(p);
  if(p.v2)return renderPost2(p);
  const f=p.photo,bs=f.bs||(f.frame?"cover":"cover"),bp=f.bp||"50% 20%";
