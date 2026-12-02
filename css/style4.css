@@ -1,0 +1,29 @@
+.post.v4{position:relative;width:1080px;height:1080px;overflow:hidden;background:radial-gradient(circle at 78% 22%,#4a210d 0,#171313 42%,#050505 100%);color:#fff;font-family:Cairo,Arial,sans-serif;isolation:isolate}
+.v4:before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,transparent 0 38%,rgba(255,112,0,.22) 38.2%,transparent 39%),radial-gradient(circle at 5% 90%,rgba(255,111,0,.35),transparent 30%);z-index:-1}
+.fox-glow{position:absolute;width:900px;height:900px;border:3px solid rgba(255,130,0,.45);border-radius:50%;right:-430px;top:-390px;box-shadow:0 0 35px #f60,inset 0 0 35px #f60}
+.fox-orbit{position:absolute;width:1150px;height:250px;border:12px solid rgba(255,116,0,.55);border-left-color:transparent;border-right-color:transparent;border-radius:50%;transform:rotate(-28deg);left:-250px;top:280px;filter:drop-shadow(0 0 15px #f70)}
+.fox-brand{position:absolute;z-index:5;top:28px;left:38px;right:38px;height:145px;display:flex;align-items:center;justify-content:center;gap:18px;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(28,25,23,.9));border:3px solid #f80;border-radius:28px;box-shadow:0 12px 35px #000}
+.fox-mark .lg{transform:scale(.78);transform-origin:center;width:270px}.fox-mark .lg small{display:none}
+.fox-name{font-size:47px;font-weight:900;text-align:center;text-shadow:0 4px 3px #000}.fox-name b{display:block;color:#ff9b19;font-size:39px}
+.fox-photo{position:absolute;left:0;right:0;top:185px;height:510px;background-size:cover;background-position:center 35%;opacity:.84;mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%)}
+.fox-photo-shade{position:absolute;inset:175px 0 280px;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.12)),linear-gradient(0deg,#080808,transparent 65%);z-index:1}
+.fox-copy{position:absolute;z-index:3;top:225px;left:55px;right:55px;text-align:center;text-shadow:0 5px 7px #000}
+.fox-kicker{display:inline-block;padding:8px 30px;border-radius:40px;background:#f36b00;border:2px solid #ffc45c;font-size:27px;font-weight:900}
+.fox-copy h2{font-size:76px;line-height:1.2;margin:18px 0 0;font-weight:900;color:#fff;text-shadow:0 5px 0 #742900,0 10px 18px #000}
+.fox-accent{font-size:72px;font-weight:900;color:#ff9e00;line-height:1.2;text-shadow:0 4px 0 #9b3900,0 8px 15px #000}
+.fox-copy p{font-size:31px;font-weight:800;margin:8px auto 12px;max-width:850px}
+.fox-cats{display:flex;justify-content:center;gap:16px;margin:12px auto}.fox-cats span{background:linear-gradient(#ffb52d,#e64a00);border:2px solid #fff0c8;color:#17100b;border-radius:28px;padding:8px 32px;font-size:29px;font-weight:900;box-shadow:0 5px 12px #000}
+.fox-discount{position:absolute;top:395px;left:50%;transform:translateX(-50%);width:470px;height:160px;border-radius:35px;background:linear-gradient(135deg,#fff,#ddd);color:#d9290b;border:8px solid #ff9a00;box-shadow:0 10px 25px #000;display:flex;align-items:center;justify-content:center;gap:12px;text-shadow:0 2px #fff}
+.fox-discount small{font-size:24px;color:#171717;font-weight:900;width:125px;line-height:1.25}.fox-discount strong{font-size:112px;line-height:1;font-weight:900}.fox-discount em{font-size:54px;font-style:normal}
+.fox-footer{position:absolute;z-index:5;bottom:0;left:0;right:0;height:235px;background:linear-gradient(180deg,#fff,#eee 70%,#ff8a00 70%,#f45a00);color:#111;border-top:8px solid #ff9a00;text-align:center;padding:15px 30px 0;box-sizing:border-box}
+.fox-address{font-size:30px;font-weight:900;line-height:1.4}.fox-contact{display:flex;justify-content:center;align-items:center;gap:18px;font-size:24px;margin-top:2px}.fox-contact b{font-size:39px;color:#111}
+.fox-socials{display:flex;justify-content:center;gap:18px;margin-top:5px}.fox-social{width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:7px;box-sizing:border-box}.fox-social svg{width:100%;height:100%}.fox-social.wa{background:#19a84b}.fox-social.tt{background:#080808}.fox-social.fb{background:#1769d2}.fox-social.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.fox-follow{font-size:20px;font-weight:800;color:#fff;margin-top:3px;text-shadow:0 1px 2px #6b2100}.fox-index{position:absolute;z-index:6;top:195px;left:35px;color:#fff9;font-size:22px;font-weight:900}
+.fox-discount{display:none}.fox-discount strong{display:block}
+.fox-discount{top:420px}
+.fox-discount small{width:auto}
+.fox-announce .fox-discount,.fox-competitive .fox-discount,.fox-quality .fox-discount,.fox-season .fox-discount,.fox-men .fox-discount,.fox-youth .fox-discount,.fox-boys .fox-discount,.fox-offers .fox-discount,.fox-countdown .fox-discount{display:flex}
+.fox-announce .fox-copy h2{font-size:70px}.fox-announce .fox-accent{color:#fff;background:#e84e00;border-radius:20px;display:inline-block;padding:0 35px}
+.fox-discount{top:465px}.fox-competitive .fox-discount{top:465px}.fox-quality .fox-discount{top:465px}.fox-season .fox-discount{top:465px}
+.fox-men .fox-copy,.fox-youth .fox-copy,.fox-boys .fox-copy{top:245px;left:40px;right:40px}.fox-men .fox-photo,.fox-youth .fox-photo,.fox-boys .fox-photo{opacity:.72}
+.fox-offers .fox-accent,.fox-countdown .fox-accent{background:#e74b00;color:white;border-radius:22px;padding:0 30px;display:inline-block}
