@@ -9,7 +9,7 @@ function build(){
  const g=document.getElementById("grid");if(!g)return;g.innerHTML="";
  POSTS.forEach((p,i)=>{
   if(flt.t!=="all"&&!p.tags.includes(flt.t))return;
-  if(flt.k!=="all"&&p.kind!==flt.k&&p.fmt!==flt.k&&!(flt.k==="v2"&&p.v2&&!p.v3)&&!(flt.k==="v3"&&p.v3))return;
+  if(flt.k!=="all"&&p.kind!==flt.k&&p.fmt!==flt.k&&!(flt.k==="v2"&&p.v2&&!p.v3)&&!(flt.k==="v3"&&p.v3)&&!(flt.k==="v4"&&p.v4))return;
   const v=p.kind==="vid",c=document.createElement("article");c.className="card "+p.fmt;
   c.innerHTML=`<div class="view" data-i="${i}" style="aspect-ratio:${dims(p).join("/")}"><div class="scale"></div></div>
   <div class="meta"><div class="badges"><span>#${i+1}</span><span>${v?"🎬 فيديو":"🖼️ صورة"}</span><span>${fmLabel(p)}</span>${p.tags.map(t=>`<span class="pl">${NAMES[t]}</span>`).join("")}</div>
